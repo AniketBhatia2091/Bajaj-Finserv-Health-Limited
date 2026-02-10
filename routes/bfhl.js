@@ -19,16 +19,6 @@ const isNonEmptyArrayOfInts = (v) =>
 const isNonEmptyArrayOfPositiveInts = (v) =>
     Array.isArray(v) && v.length > 0 && v.every((x) => Number.isInteger(x) && x > 0);
 
-/* ── GET /bfhl ───────────────────────────────────────── */
-
-router.get("/", (req, res) => {
-    res.status(200).json({
-        is_success: true,
-        official_email: process.env.EMAIL,
-        data: 1
-    });
-});
-
 /* ── POST /bfhl ──────────────────────────────────────── */
 
 router.post("/", async (req, res) => {

@@ -25,21 +25,6 @@ app.use(rateLimit({
 }));
 
 /* ── Routes ────────────────────────────────────────── */
-
-// Root route — handles GET /
-app.get("/", (req, res) => {
-  res.status(200).json({
-    is_success: true,
-    official_email: process.env.EMAIL,
-    message: "Welcome to Bajaj Finserv Health Limited API",
-    endpoints: {
-      "GET /bfhl": "Returns operation code",
-      "POST /bfhl": "Process data (fibonacci, prime, lcm, hcf, AI)",
-      "GET /health": "Health check"
-    }
-  });
-});
-
 const bfhlRoute = require("./routes/bfhl");
 app.use("/bfhl", bfhlRoute);
 
@@ -48,6 +33,14 @@ app.get("/health", (req, res) => {
   res.status(200).json({
     is_success: true,
     official_email: process.env.EMAIL
+  });
+});
+
+// 404 — Route not found
+app.use((req, res) => {
+  res.status(404).json({
+    is_success: false,
+    error: "Route not found"
   });
 });
 
