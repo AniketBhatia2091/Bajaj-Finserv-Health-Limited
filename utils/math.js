@@ -1,8 +1,10 @@
 exports.fibonacci = (n) => {
-    let res = [0, 1];
+    if (n <= 0) return [];
+    if (n === 1) return [0];
+    const res = [0, 1];
     for (let i = 2; i < n; i++)
         res[i] = res[i - 1] + res[i - 2];
-    return res.slice(0, n);
+    return res;
 };
 
 exports.isPrime = (x) => {
@@ -14,8 +16,12 @@ exports.isPrime = (x) => {
 
 const gcd = (a, b) => b === 0 ? a : gcd(b, a % b);
 
-exports.lcm = (arr) =>
-    arr.reduce((a, b) => (a * b) / gcd(a, b));
+exports.lcm = (arr) => {
+    if (arr.length === 0) return 0;
+    return arr.reduce((a, b) => (a * b) / gcd(a, b));
+};
 
-exports.hcf = (arr) =>
-    arr.reduce((a, b) => gcd(a, b));
+exports.hcf = (arr) => {
+    if (arr.length === 0) return 0;
+    return arr.reduce((a, b) => gcd(a, b));
+};
